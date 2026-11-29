@@ -1,0 +1,47 @@
+# Algonik bot race
+
+Three trading bots run on separate demo accounts from 30 November 2026. Every week the results are published here, good or bad. Real money only goes to a bot that passes every condition of a rule written before the first trade counted.
+
+**Published:** results in R, the full promotion rule, hashes of the private specs, and a one-line log of each monthly review.
+**Private:** the methods. Rules, settings and code are not here.
+
+## The three bots
+
+| Bot | Family | Status |
+|---|---|---|
+| Bot A (oanda-bot) | intraday FX | demo account, placing orders |
+| Bot B (demo-exec) | intraday index | demo account, placing orders |
+| Bot C (challenger) | cross-market signal | demo, starts with a dry run (signals logged, no orders) |
+
+R is the profit or loss on a trade divided by the amount risked on it. Net R is after spreads and fills on the demo accounts. The accounts risk different amounts, so R is the fair comparison.
+
+None of the three showed an edge after costs in its own historical test. Nobody should expect them to win. The point is to measure them honestly and in public.
+
+## The promotion rule
+
+Fixed on 29 November 2026, before any trade counted, and the same for all three bots. A bot qualifies for real money only if, on **forward demo trades opened on or after 30 November 2026** (never historical tests), it meets **all** of:
+
+- **(a) Sample:** at least 100 closed trades and at least 26 weeks.
+- **(b) Edge:** average net R at or above +0.10, and at least 2 standard errors above zero. The standard error comes from a week-block bootstrap: 10,000 resamples of whole weeks of trades. Fewer than two weeks of trades fails.
+- **(c) Not one lucky run:** the period so far is cut into three equal calendar spans, and net R is positive in at least two. A span with no trades is not positive.
+- **(d) Execution checked:** demo fills compared with the bot's own rules replayed on market data. The signed average gap is within 0.03R, on at least 20 matched trades, and no more than 5% of them are off by more than 0.25R. Not measured means not passed.
+- **(e) Drawdown:** maximum forward drawdown, on daily closed net R, no worse than the smaller of 1.5 times the bot's own historical-test drawdown and 15R. For all three bots that is 15R. With no trades it shows n/a and is not passed.
+
+If no bot qualifies, nothing goes live. No bot is favoured. The rule cannot be loosened after results are seen. Any change to the rule, or to a bot's method, is a new pre-registration and restarts that bot's clock.
+
+Conditions (d) and (e) were clarified on 29 November 2026, also before any trade counted: (d) was changed from an average of absolute gaps to the signed average plus the 5% limit, and the 15R cap was added to (e). The cap was added because 1.5 times the recorded historical drawdowns would have been too loose a limit.
+
+## Proof the rules were fixed in advance
+
+[hashes.csv](hashes.csv) holds a SHA-256 hash for each private spec and pre-registration file, with the time it was fixed and the date its hash was first published here. If a method is ever published, anyone can hash the original file and compare. The "fixed on" time is our own record. The hash proves the file existed by the date it was first published here, and no earlier. For the older bots the code may have been written earlier, and the hash covers it as it stood when recorded.
+
+## Files
+
+- [scorecard.md](scorecard.md): this week and since the start, with progress on each condition. Updated after the Friday report.
+- [history.csv](history.csv): one row per bot per week.
+- [reviews.md](reviews.md): one line per monthly review.
+- [hashes.csv](hashes.csv): the hashes.
+
+Research results behind this, including everything that failed: [algonik-research](https://github.com/AlgonikHQ/algonik-research).
+
+Not financial advice. Demo accounts only.
