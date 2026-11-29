@@ -1,1 +1,1 @@
-week_of,bot,trades,win_rate,net_R,trades_since_start,net_R_since_start,max_drawdown_R
+week_of,bot,trades,win_rate,net_R,trades_since_start,net_R_since_start,max_drawdown_R,profit_factor,worst_day_pct,max_drawdown_pct,clock_restarts,rebuilt_days

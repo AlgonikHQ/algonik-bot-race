@@ -26,10 +26,14 @@ Fixed on 29 November 2026, before any trade counted, and the same for all three 
 - **(c) Not one lucky run:** the period so far is cut into three equal calendar spans, and net R is positive in at least two. A span with no trades is not positive.
 - **(d) Execution checked:** demo fills compared with the bot's own rules replayed on market data. The signed average gap is within 0.03R, on at least 20 matched trades, and no more than 5% of them are off by more than 0.25R. Not measured means not passed.
 - **(e) Drawdown:** maximum forward drawdown, on daily closed net R, no worse than the smaller of 1.5 times the bot's own historical-test drawdown and 15R. For all three bots that is 15R. With no trades it shows n/a and is not passed.
+- **(f) Profit factor:** at least 1.2 on forward net results: winning R divided by losing R.
+- **(g) Prop-style limits:** measured as a percentage of the capital the bot sizes from, at one fixed time each weekday evening, counting closed and open profit and loss on its forward trades. No day worse than -5%, and no peak-to-trough drawdown worse than -10%. One breach fails it, and the bot's clock restarts from its next trade. A missed reading is rebuilt from the broker's own records (closed results from the transaction history, open trades at that day's closing price) and marked as rebuilt. If it can't be rebuilt, (g) is not measured and not passed. Nothing is ever entered by hand.
 
 If no bot qualifies, nothing goes live. No bot is favoured. The rule cannot be loosened after results are seen. Any change to the rule, or to a bot's method, is a new pre-registration and restarts that bot's clock.
 
 Conditions (d) and (e) were clarified on 29 November 2026, also before any trade counted: (d) was changed from an average of absolute gaps to the signed average plus the 5% limit, and the 15R cap was added to (e). The cap was added because 1.5 times the recorded historical drawdowns would have been too loose a limit.
+
+Conditions (f) and (g) were added on 29 November 2026 as a tightening, again before any trade counted. They keep the earlier go-live gates published in algonik-research, which this rule adds to and does not replace.
 
 ## Proof the rules were fixed in advance
 
