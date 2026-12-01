@@ -27,7 +27,7 @@ Letters are the conditions in the README.
 - (a) fail 2/100 trades 0/26 wks
 - (b) fail avg +3.353 SE n/a t n/a
 - (c) fail 1/3 thirds positive
-- (d) fail fills not measured
+- (d) fail fills gap -0.038R, 0% off >0.25R, 2/20
 - (e) PASS DD 0.2R of 15R
 - (f) PASS PF 27.82 of 1.2
 - (g) PASS worst day -0.3% of -5%, DD 0.3% of 10%
