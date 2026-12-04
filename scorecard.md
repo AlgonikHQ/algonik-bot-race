@@ -1,4 +1,4 @@
-# Scorecard, 2026-12-03
+# Scorecard, 2026-12-04
 
 Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divided by the risk taken on the trade.
 
@@ -6,40 +6,40 @@ Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divi
 
 | Bot | Family | Trades | Win rate | Net R | Profit factor | Max drawdown (R) |
 |---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | intraday FX | 5 | 60% | +12.8 | 11.20 | 0.2 |
-| Bot B (demo-exec) | intraday index | 23 | 39% | -2.5 | 0.73 | 5.1 |
+| Bot A (oanda-bot) | intraday FX | 8 | 38% | +10.2 | 3.65 | 2.6 |
+| Bot B (demo-exec) | intraday index | 30 | 47% | -1.1 | 0.89 | 5.1 |
 | Bot C (challenger) | cross-market signal | 2 | 0% | -0.4 | 0.00 | 0.4 |
 
 ## Since the start
 
 | Bot | Family | Trades | Win rate | Net R | Profit factor | Max drawdown (R) |
 |---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | intraday FX | 5 | 60% | +12.8 | 11.20 | 0.2 |
-| Bot B (demo-exec) | intraday index | 23 | 39% | -2.5 | 0.73 | 5.1 |
+| Bot A (oanda-bot) | intraday FX | 8 | 38% | +10.2 | 3.65 | 2.6 |
+| Bot B (demo-exec) | intraday index | 30 | 47% | -1.1 | 0.89 | 5.1 |
 | Bot C (challenger) | cross-market signal | 2 | 0% | -0.4 | 0.00 | 0.4 |
 
 ## Promotion rule progress
 
-Letters are the conditions in the README.
+**Progress only, decision on 1 Jun 2027.** No bot can be promoted before then. Letters are the conditions in the README.
 
-**Bot A (oanda-bot): 4 of 7 passed**
+**Bot A (oanda-bot): 3 of 7 passed**
 
-- (a) fail 5/100 trades 0/26 wks
-- (b) fail avg +2.551 SE n/a t n/a
-- (c) PASS 2/3 thirds positive
-- (d) fail fills gap +0.007R, 0% off >0.25R, 5/20
-- (e) PASS DD 0.2R of 15R
-- (f) PASS PF 11.20 of 1.2
-- (g) PASS worst day -0.3% of -5%, DD 0.3% of 10%
+- (a) fail 8/100 trades 0/26 wks
+- (b) fail avg +1.271 SE n/a t n/a
+- (c) fail 1/3 thirds positive
+- (d) fail fills gap +0.015R, 0% off >0.25R, 7/20
+- (e) PASS DD 2.6R of 15R
+- (f) PASS PF 3.65 of 1.2
+- (g) PASS worst day -1.6% of -5%, DD 1.7% of 10%
 
 **Bot B (demo-exec): 3 of 7 passed**
 
-- (a) fail 23/100 trades 0/26 wks
-- (b) fail avg -0.107 SE n/a t n/a
+- (a) fail 30/100 trades 0/26 wks
+- (b) fail avg -0.037 SE n/a t n/a
 - (c) fail 1/3 thirds positive
-- (d) PASS fills gap +0.009R, 0% off >0.25R, 23/20
+- (d) PASS fills gap +0.003R, 0% off >0.25R, 30/20
 - (e) PASS DD 5.1R of 15R
-- (f) fail PF 0.73 of 1.2
+- (f) fail PF 0.89 of 1.2
 - (g) PASS worst day -4.5% of -5%, DD 5.2% of 10%
 
 **Bot C (challenger): 2 of 7 passed**
@@ -52,7 +52,13 @@ Letters are the conditions in the README.
 - (f) fail PF 0.00 of 1.2
 - (g) PASS worst day -0.2% of -5%, DD 0.2% of 10%
 
-Qualified for real money: none.
+**(i) multiple-bot hurdle, progress:** on 1 weeks, best-of-three 95th percentile n/a.
+
+- Bot A (oanda-bot): weekly t n/a, below the hurdle
+- Bot B (demo-exec): weekly t n/a, below the hurdle
+- Bot C (challenger): weekly t n/a, below the hurdle
+
+Would pass (a) to (g) today: none. Nothing is decided before 1 Jun 2027.
 
 ## Extra statistics: reporting only, not part of the promotion rule
 
@@ -61,16 +67,16 @@ The last column takes a fixed 0.05R cost off every trade to show how results loo
 
 | Bot | Version | Trades | Days with trades | R per day | Avg R | SE (days) | 95% range (days) | SE (weeks) | 95% range (weeks) | Avg R after cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | A-v1 | 5 | 3 | +4.25 | +2.551 | 1.79 | -0.25 to +6.14 | n/a | n/a | +2.501 |
-| Bot B (demo-exec) | B-v1 | 23 | 3 | -0.82 | -0.107 | 0.21 | -0.44 to +0.37 | n/a | n/a | -0.157 |
+| Bot A (oanda-bot) | A-v1 | 8 | 5 | +2.03 | +1.271 | 1.37 | -0.77 to +4.15 | n/a | n/a | +1.221 |
+| Bot B (demo-exec) | B-v1 | 30 | 4 | -0.28 | -0.037 | 0.17 | -0.32 to +0.28 | n/a | n/a | -0.087 |
 | Bot C (challenger) | C-v1 | 2 | 1 | -0.37 | -0.184 | n/a | n/a | n/a | n/a | -0.234 |
 
 Trades and average R by volatility before the trade. The three thirds were fixed in advance from 2015-19 data, or for currency pairs from 2023 to October 2025 prices (used for volatility only). Reporting only.
 
 | Bot | Low | Middle | High | Not measured |
 |---|---|---|---|---|
-| Bot A (oanda-bot) | 3 at +2.02 | 2 at +3.35 | 0 | 0 |
-| Bot B (demo-exec) | 0 | 0 | 23 at -0.11 | 0 |
+| Bot A (oanda-bot) | 5 at +0.90 | 3 at +1.89 | 0 | 0 |
+| Bot B (demo-exec) | 0 | 0 | 30 at -0.04 | 0 |
 | Bot C (challenger) | 0 | 0 | 2 at -0.18 | 0 |
 
 ## Cost scenarios: reporting only, not part of the promotion rule
@@ -79,14 +85,14 @@ What the results would look like with extra costs. None: as recorded. Flat: 0.05
 
 | Bot | Scenario | Trades | Net R | Profit factor | Worst day % | Max drawdown % | (b) | (f) | (g) | First (g) breach |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | None | 5 | +12.75 | 11.20 | -0.33 | 0.33 | fail | pass | pass | - |
-| Bot A (oanda-bot) | Flat | 5 | +12.50 | 10.26 | -0.38 | 0.38 | fail | pass | pass | - |
-| Bot A (oanda-bot) | Range-scaled | 5 | +12.50 | 10.24 | -0.37 | 0.37 | fail | pass | pass | - |
-| Bot A (oanda-bot) | Stress | 5 | no qualifying trade | - | - | - | - | - | - | - |
-| Bot B (demo-exec) | None | 23 | -2.46 | 0.73 | -4.47 | 5.17 | fail | fail | pass | - |
-| Bot B (demo-exec) | Flat | 23 | -3.61 | 0.64 | -4.97 | 5.97 | fail | fail | pass | - |
-| Bot B (demo-exec) | Range-scaled | 23 | -3.61 | 0.64 | -4.93 | 6.09 | fail | fail | pass | - |
-| Bot B (demo-exec) | Stress | 23 | -3.61 | 0.65 | -5.30 | 6.32 | fail | fail | fail | first breach 2026-12-01, daily loss |
+| Bot A (oanda-bot) | None | 8 | +10.17 | 3.65 | -1.58 | 1.74 | fail | pass | pass | - |
+| Bot A (oanda-bot) | Flat | 8 | +9.77 | 3.39 | -1.68 | 1.99 | fail | pass | pass | - |
+| Bot A (oanda-bot) | Range-scaled | 8 | +9.77 | 3.39 | -1.69 | 2.01 | fail | pass | pass | - |
+| Bot A (oanda-bot) | Stress | 8 | no qualifying trade | - | - | - | - | - | - | - |
+| Bot B (demo-exec) | None | 30 | -1.11 | 0.89 | -4.47 | 5.17 | fail | fail | pass | - |
+| Bot B (demo-exec) | Flat | 30 | -2.61 | 0.76 | -4.97 | 5.97 | fail | fail | pass | - |
+| Bot B (demo-exec) | Range-scaled | 30 | -2.61 | 0.76 | -4.89 | 6.03 | fail | fail | pass | - |
+| Bot B (demo-exec) | Stress | 30 | -2.61 | 0.77 | -5.55 | 6.67 | fail | fail | fail | first breach 2026-12-01, daily loss |
 | Bot C (challenger) | None | 2 | -0.37 | 0.00 | -0.18 | 0.18 | fail | fail | pass | - |
 | Bot C (challenger) | Flat | 2 | -0.47 | 0.00 | -0.23 | 0.23 | fail | fail | pass | - |
 | Bot C (challenger) | Range-scaled | 2 | -0.47 | 0.00 | -0.23 | 0.23 | fail | fail | pass | - |
@@ -98,6 +104,6 @@ Net R in full, without the single best market, and without the single best day. 
 
 | Bot | Net R | Without best market | Without best day | Trades outside main regime | Avg R outside main regime |
 |---|---|---|---|---|---|
-| Bot A (oanda-bot) | +12.75 | +5.71 | +0.47 | 3 | +2.016 |
-| Bot B (demo-exec) | -2.46 | -4.79 | -5.07 | 0 | n/a |
+| Bot A (oanda-bot) | +10.17 | +3.12 | -2.12 | 5 | +0.897 |
+| Bot B (demo-exec) | -1.11 | -3.28 | -3.73 | 0 | n/a |
 | Bot C (challenger) | -0.37 | -0.31 | n/a | 0 | n/a |
