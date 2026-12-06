@@ -1,4 +1,4 @@
-# Scorecard, 2026-12-04
+# Scorecard, 2026-12-06
 
 Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divided by the risk taken on the trade.
 
@@ -22,7 +22,7 @@ Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divi
 
 **Progress only, decision on 1 Jun 2027.** No bot can be promoted before then. Letters are the conditions in the README.
 
-**Bot A (oanda-bot): 3 of 7 passed**
+**Bot A (oanda-bot): 3 of 8 passed**
 
 - (a) fail 10/100 trades 0/26 wks
 - (b) fail avg +0.743 SE n/a t n/a
@@ -31,18 +31,20 @@ Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divi
 - (e) PASS DD 5.3R of 15R
 - (f) PASS PF 2.13 of 1.2
 - (g) PASS worst day -3.8% of -5%, DD 5.5% of 10%
+- (j) fail without best day (12-01) -4.86R
 
-**Bot B (demo-exec): 4 of 7 passed**
+**Bot B (demo-exec): 2 of 8 passed**
 
 - (a) fail 38/100 trades 0/26 wks
 - (b) fail avg +0.031 SE n/a t n/a
-- (c) PASS 2/3 thirds positive [single-regime: high volatility, warning only]
-- (d) PASS fills gap +0.003R, 0% off >0.25R, 30/20
+- (c) fail 1/3 thirds positive
+- (d) fail fills gap +0.024R, 5% off >0.25R, 38/20
 - (e) PASS DD 5.1R of 15R
 - (f) fail PF 1.12 of 1.2
 - (g) PASS worst day -4.5% of -5%, DD 5.2% of 10%
+- (j) fail without best day (12-02) -1.42R
 
-**Bot C (challenger): 2 of 7 passed**
+**Bot C (challenger): 2 of 8 passed**
 
 - (a) fail 2/100 trades 0/26 wks
 - (b) fail avg -0.184 SE n/a t n/a
@@ -51,6 +53,7 @@ Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divi
 - (e) PASS DD 0.4R of 15R
 - (f) fail PF 0.00 of 1.2
 - (g) PASS worst day -0.2% of -5%, DD 0.2% of 10%
+- (j) n/a one trading day (not passed)
 
 **(i) multiple-bot hurdle, progress:** on 1 weeks, best-of-three 95th percentile n/a.
 
@@ -58,7 +61,7 @@ Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divi
 - Bot B (demo-exec): weekly t n/a, below the hurdle
 - Bot C (challenger): weekly t n/a, below the hurdle
 
-Would pass (a) to (g) today: none. Nothing is decided before 1 Jun 2027.
+Would pass (a) to (g) and (j) today: none. Nothing is decided before 1 Jun 2027.
 
 ## Extra statistics: reporting only, not part of the promotion rule
 
