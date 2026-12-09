@@ -30,8 +30,9 @@ Fixed on 29 November 2026, before any trade counted, and the same for all three 
 - **(g) Prop-style limits:** measured as a percentage of the capital the bot sizes from, at one fixed time each weekday evening, counting closed and open profit and loss on its forward trades. No day worse than -5%, and no peak-to-trough drawdown worse than -10%. One breach fails it, and the bot's clock restarts from its next trade. A missed reading is rebuilt from the broker's own records (closed results from the transaction history, open trades at that day's closing price) and marked as rebuilt. If it can't be rebuilt, (g) is not measured and not passed. Nothing is ever entered by hand.
 
 - **(h) Decision date:** no bot can be promoted before 1 June 2027 (26 weeks from 30 November). The full rule is judged once, on that date, not week by week. If none qualifies then, the next decision date is six months later. Weekly figures before then are progress only.
-- **(i) Multiple-bot hurdle:** on the decision date, weekly net R for all three bots is taken on the same calendar weeks. Each bot's weekly results are centred at zero, the same weeks are resampled for all three 10,000 times, and each resample keeps the best of the three standardized results (mean divided by its standard error). A bot must beat the 95th percentile of that best-of-three, as well as passing (a) to (g) and (j). This guards against picking whichever bot got luckiest.
+- **(i) Multiple-bot hurdle:** on the decision date, weekly net R for all three bots is taken on the same calendar weeks. Each bot's weekly results are centred at zero, the same weeks are resampled for all three 10,000 times, and each resample keeps the best of the three standardized results (mean divided by its standard error). A bot must beat the 95th percentile of that best-of-three, as well as passing (a) to (g), (j) and (k). This guards against picking whichever bot got luckiest.
 - **(j) Not one good day:** on the decision date the bot's net R must still be above zero with its single best day removed. A bot with only one trading day fails.
+- **(k) Not one good week:** on the decision date the bot's net R must still be above zero with its single best calendar week (Monday to Sunday) removed. A bot with only one week of trades fails. Its figures are shown from the bot's eighth week.
 
 If no bot qualifies, nothing goes live. No bot is favoured. The rule cannot be loosened after results are seen. Any change to the rule, or to a bot's method, is a new pre-registration and restarts that bot's clock.
 
@@ -40,6 +41,8 @@ Conditions (d) and (e) were clarified on 29 November 2026, also before any trade
 Conditions (h) and (i) were added on 4 December 2026 as a tightening, **after** the first forward trades had closed (Bot A 8, Bot B 30, Bot C 2). They only make promotion harder.
 
 Condition (j) was added on 6 December 2026, also **after** forward trades had closed (Bot A 10, Bot B 38, Bot C 2), and after seeing the 1 December results: Bot A's net R depended on that one day. It only makes promotion harder. Bots are judged on their whole result and on every condition, (a) to (j).
+
+Condition (k) was added on 9 December 2026, also **after** forward trades had closed (Bot A 14, Bot B 51, Bot C 4). It only makes promotion harder. Bots are judged on their whole result and on every condition, (a) to (k).
 
 Conditions (f) and (g) were added on 29 November 2026 as a tightening, again before any trade counted. They keep the earlier go-live gates published in algonik-research, which this rule adds to and does not replace.
 
