@@ -11,7 +11,7 @@ Three trading bots run on separate demo accounts from 30 November 2026. Every we
 |---|---|---|
 | Bot A (oanda-bot) | intraday FX | demo account, placing orders |
 | Bot B (demo-exec) | intraday index | demo account, placing orders |
-| Bot C (challenger) | cross-market signal | demo account, placing orders since 1 December 2026 |
+| Bot C (challenger) | cross-market signal | demo account. Its first version placed orders from 1 December 2026 and was suspended on 11 December 2026, when the broker withdrew the instrument its signal was read from. That version made 4 trades for -1.1R net; they stay on the record but no longer count. A second version, the same method with a pre-registered backup data source, starts on its own first live day, and Bot C's clock restarts from that day. |
 
 R is the profit or loss on a trade divided by the amount risked on it. Net R is after spreads and fills on the demo accounts. The accounts risk different amounts, so R is the fair comparison.
 
