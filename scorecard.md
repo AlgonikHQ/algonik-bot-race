@@ -1,4 +1,4 @@
-# Scorecard, 2026-12-18
+# Scorecard, 2026-12-19
 
 Forward demo trades opened on or after 2026-11-30 only. R is profit or loss divided by the risk taken on the trade.
 
@@ -29,7 +29,8 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 - (a) fail 41/100 trades 2/26 wks
 - (b) PASS avg +0.508 SE 0.234 t +2.2
 - (c) PASS 2/3 thirds positive
-- (d) fail fills gap -0.128R, 7.3% off >0.25R, 41/20
+- (d) fail fills gap -0.057R, 4.9% off >0.25R, 41/20, corrected spreads from 7 Dec
+- (d) old price feed, for comparison: would fail, gap -0.128R, 7.3% off >0.25R
 - (e) PASS DD 7.3R of 15R
 - (f) PASS PF 1.92 of 1.2
 - (g) PASS worst day -3.8% of -5%, DD 7.6% of 10%
@@ -41,7 +42,7 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 - (a) fail 112/100 trades 2/26 wks
 - (b) PASS avg +0.339 SE 0.159 t +2.1
 - (c) PASS 3/3 thirds positive [single-regime: high volatility, warning only]
-- (d) fail fills gap +0.007R, 5.8% off >0.25R, 103/20
+- (d) fail fills gap +0.006R, 6.2% off >0.25R, 112/20
 - (e) PASS DD 5.1R of 15R
 - (f) PASS PF 2.23 of 1.2
 - (g) PASS worst day -4.5% of -5%, DD 5.2% of 10%
