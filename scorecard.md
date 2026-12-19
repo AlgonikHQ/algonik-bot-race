@@ -8,7 +8,7 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 
 | Bot | Family | Trades | Win rate | Net R | Profit factor | Max drawdown (R) |
 |---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | intraday FX | 17 | 59% | +13.9 | 2.97 | 2.9 |
+| Bot A (oanda-bot) | intraday FX | 18 | 56% | +13.4 | 2.78 | 3.4 |
 | Bot B (demo-exec) | intraday index | 39 | 74% | +26.8 | 4.68 | 0.8 |
 | Bot C (challenger) | cross-market signal | 8 | 25% | -4.1 | 0.11 | 4.1 |
 
@@ -16,9 +16,11 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 
 | Bot | Family | Trades | Win rate | Net R | Profit factor | Max drawdown (R) |
 |---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | intraday FX | 41 | 44% | +20.8 | 1.92 | 7.3 |
+| Bot A (oanda-bot) | intraday FX | 42 | 43% | +20.3 | 1.88 | 7.3 |
 | Bot B (demo-exec) | intraday index | 112 | 60% | +37.9 | 2.23 | 5.1 |
 | Bot C (challenger) | cross-market signal | 8 | 25% | -4.1 | 0.11 | 4.1 |
+
+Bot A corrected on 2026-12-19: Friday evening closes were missing from the trade log. Figures before the correction: since the start 41 trades, win rate 44%, net +20.8R, profit factor 1.92, max drawdown 7.3R, average +0.508R; week of 2026-12-14 17 trades, win rate 59%, net +13.9R, profit factor 2.97, max drawdown 2.9R.
 
 ## Promotion rule progress
 
@@ -26,21 +28,21 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 
 **Bot A (oanda-bot): 7 of 9 passed**
 
-- (a) fail 41/100 trades 2/26 wks
-- (b) PASS avg +0.508 SE 0.234 t +2.2
+- (a) fail 42/100 trades 2/26 wks
+- (b) PASS avg +0.484 SE 0.218 t (progress only) +2.2
 - (c) PASS 2/3 thirds positive
 - (d) fail fills gap -0.057R, 4.9% off >0.25R, 41/20, corrected spreads from 7 Dec
 - (d) old price feed, for comparison: would fail, gap -0.128R, 7.3% off >0.25R
 - (e) PASS DD 7.3R of 15R
-- (f) PASS PF 1.92 of 1.2
+- (f) PASS PF 1.88 of 1.2
 - (g) PASS worst day -3.8% of -5%, DD 7.6% of 10%
-- (j) PASS net +20.84R, without best day (01 Dec) +8.56R
+- (j) PASS net +20.35R, without best day (01 Dec) +8.06R
 - (k) PASS, figures shown from week 8 of the clock (now week 3)
 
 **Bot B (demo-exec): 7 of 9 passed**
 
 - (a) fail 112/100 trades 2/26 wks
-- (b) PASS avg +0.339 SE 0.159 t +2.1
+- (b) PASS avg +0.339 SE 0.159 t (progress only) +2.1
 - (c) PASS 3/3 thirds positive [single-regime: high volatility, warning only]
 - (d) fail fills gap +0.006R, 6.2% off >0.25R, 112/20
 - (e) PASS DD 5.1R of 15R
@@ -52,7 +54,7 @@ Bot C: clock restarted on 2026-12-14 with version C-v2. Only trades from that da
 **Bot C (challenger): 2 of 9 passed**
 
 - (a) fail 8/100 trades 0/26 wks
-- (b) fail avg -0.510 SE n/a t n/a
+- (b) fail avg -0.510 SE n/a t (progress only) n/a
 - (c) fail 0/3 thirds positive [single-regime: high volatility, warning only]
 - (d) fail fills gap +0.002R, 0.0% off >0.25R, 8/20
 - (e) PASS DD 4.1R of 15R
@@ -76,7 +78,7 @@ The last column takes a fixed 0.05R cost off every trade to show how results loo
 
 | Bot | Version | Trades | Days with trades | R per day | Avg R | SE (days) | 95% range (days) | SE (weeks) | 95% range (weeks) | Avg R after cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | A-v1 | 41 | 15 | +1.39 | +0.508 | 0.40 | -0.26 to +1.35 | 0.23 | -0.04 to +0.82 | +0.458 |
+| Bot A (oanda-bot) | A-v1 | 42 | 15 | +1.36 | +0.484 | 0.40 | -0.27 to +1.31 | 0.22 | -0.04 to +0.75 | +0.434 |
 | Bot B (demo-exec) | B-v1 | 112 | 15 | +2.53 | +0.339 | 0.15 | +0.04 to +0.64 | 0.16 | +0.03 to +0.69 | +0.289 |
 | Bot C (challenger) | C-v2 | 8 | 4 | -1.02 | -0.510 | 0.23 | -0.85 to -0.02 | n/a | n/a | -0.560 |
 
@@ -84,7 +86,7 @@ Trades and average R by volatility before the trade. The three thirds were fixed
 
 | Bot | Low | Middle | High | Not measured |
 |---|---|---|---|---|
-| Bot A (oanda-bot) | 24 at +0.39 | 16 at +0.78 | 1 at -1.01 | 0 |
+| Bot A (oanda-bot) | 25 at +0.36 | 16 at +0.78 | 1 at -1.01 | 0 |
 | Bot B (demo-exec) | 0 | 0 | 112 at +0.34 | 0 |
 | Bot C (challenger) | 0 | 0 | 8 at -0.51 | 0 |
 
@@ -94,10 +96,10 @@ What the results would look like with extra costs. None: as recorded. Flat: 0.05
 
 | Bot | Scenario | Trades | Net R | Profit factor | Worst day % | Max drawdown % | (b) | (f) | (g) | First (g) breach |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bot A (oanda-bot) | None | 41 | +20.84 | 1.92 | -3.80 | 7.56 | pass | pass | pass | - |
-| Bot A (oanda-bot) | Flat | 41 | +18.79 | 1.79 | -3.95 | 8.06 | fail | pass | pass | - |
-| Bot A (oanda-bot) | Range-scaled | 41 | +18.79 | 1.79 | -3.93 | 8.00 | fail | pass | pass | - |
-| Bot A (oanda-bot) | Stress | 41 | +18.79 | 1.76 | -4.61 | 7.56 | pass | pass | pass | - |
+| Bot A (oanda-bot) | None | 42 | +20.35 | 1.88 | -3.80 | 7.56 | pass | pass | pass | - |
+| Bot A (oanda-bot) | Flat | 42 | +18.25 | 1.75 | -3.95 | 8.06 | fail | pass | pass | - |
+| Bot A (oanda-bot) | Range-scaled | 42 | +18.25 | 1.75 | -3.93 | 7.99 | fail | pass | pass | - |
+| Bot A (oanda-bot) | Stress | 42 | +18.25 | 1.72 | -4.66 | 7.56 | pass | pass | pass | - |
 | Bot B (demo-exec) | None | 112 | +37.92 | 2.23 | -4.47 | 5.17 | pass | pass | pass | - |
 | Bot B (demo-exec) | Flat | 112 | +32.32 | 1.98 | -4.97 | 5.97 | fail | pass | pass | - |
 | Bot B (demo-exec) | Range-scaled | 112 | +32.32 | 1.98 | -4.87 | 5.98 | fail | pass | pass | - |
@@ -113,6 +115,6 @@ Net R in full, without the single best market, and without the single best day. 
 
 | Bot | Net R | Without best market | Without best day | Trades outside main regime | Avg R outside main regime |
 |---|---|---|---|---|---|
-| Bot A (oanda-bot) | +20.84 | +11.28 | +8.56 | 25 | +0.336 |
+| Bot A (oanda-bot) | +20.35 | +10.79 | +8.06 | 26 | +0.304 |
 | Bot B (demo-exec) | +37.92 | +28.12 | +27.07 | 0 | n/a |
 | Bot C (challenger) | -4.08 | -2.04 | -4.58 | 0 | n/a |
